@@ -5,9 +5,8 @@ import './globals.css'
 import { ConvexClientProvider } from '../components/convex-provider'
 
 export const metadata: Metadata = {
-  title: 'v0 App',
-  description: 'Created with v0',
-  generator: 'v0.app',
+  title: 'ISHO Admin Dashboard',
+  description: 'Admin dashboard for managing Calgary nonprofit organizations and volunteers',
 }
 
 export default function RootLayout({

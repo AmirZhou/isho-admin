@@ -1,7 +1,5 @@
 "use client"
 
-import { useQuery } from "convex/react"
-
 export function ConvexTest() {
   // Test basic connectivity
   try {
