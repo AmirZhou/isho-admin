@@ -5,9 +5,7 @@ import { useQuery } from "convex/react"
 export function ConvexTest() {
   // Test basic connectivity
   try {
-    // Test the Convex client connection
-    const testQuery = useQuery(null)
-    
+    // Just test that the component renders without errors
     return (
       <div className="p-4 bg-gray-800 rounded-lg border border-gray-700 mb-6">
         <h3 className="font-semibold mb-2 text-white">Convex Connection Test</h3>

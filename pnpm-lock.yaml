@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@bitravage/isho-types':
-        specifier: ^1.0.0
-        version: 1.0.0
+        specifier: ^1.0.1
+        version: 1.0.1
       '@hookform/resolvers':
         specifier: ^3.10.0
         version: 3.10.0(react-hook-form@7.62.0(react@19.1.1))
@@ -200,9 +200,8 @@ packages:
     resolution: {integrity: sha512-9uIQ10o0WGdpP6GDhXcdOJPJuDgFtIDtN/9+ArJQ2NAfAmiuhTQdzkaTGR33v43GYS2UrSA0eX2pPPHoFVvpxA==}
     engines: {node: '>=6.9.0'}
 
-  '@bitravage/isho-types@1.0.0':
-    resolution: {integrity: sha512-j3FuQwB1DpicnSSywCBJmMopu1S4IU3orY3VXsVhNv6TNH3vmmakXvlfaJrLHfN3eygGX1UYe4FZe/CVe0jerg==}
-    engines: {node: '>=14.0.0'}
+  '@bitravage/isho-types@1.0.1':
+    resolution: {integrity: sha512-AEoWm9c2AaHFaZDGNgWDqHz0R6CtHpe6v8FKWzbKz6p3nse0BJ5nGgAsTMoelR9XyBDd7cGDuPoMDcpmHoKwVw==}
 
   '@date-fns/tz@1.2.0':
     resolution: {integrity: sha512-LBrd7MiJZ9McsOgxqWX7AaxrDjcFVjWH/tIKJd7pnR7McaslGYOP1QmmiBXdJH/H/yLCT+rcQ7FaPBUxRGUtrg==}
@@ -1931,7 +1930,7 @@ snapshots:
 
   '@babel/runtime@7.28.3': {}
 
-  '@bitravage/isho-types@1.0.0': {}
+  '@bitravage/isho-types@1.0.1': {}
 
   '@date-fns/tz@1.2.0': {}
 

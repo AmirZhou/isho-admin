@@ -1,6 +1,10 @@
+"use client"
+
 import Link from "next/link"
+import { useOrganizationCount } from "@/hooks/use-organization-count"
 
 export default function AdminDashboard() {
+  const { count: organizationCount, isLoading: orgLoading, error: orgError } = useOrganizationCount()
   return (
     <>
       <h1 className="text-3xl font-bold text-white mb-8">Admin Dashboard</h1>
@@ -133,7 +137,14 @@ export default function AdminDashboard() {
             </div>
             <h3 className="text-xl font-semibold text-white">Organization Information</h3>
           </div>
-          <p className="text-gray-400">View organization statistics and details.</p>
+          <p className="text-gray-400">
+            {orgLoading 
+              ? "Loading..." 
+              : orgError 
+                ? "Organization data unavailable" 
+                : `${organizationCount} Active Organizations`
+            }
+          </p>
         </div>
 
         {/* Volunteer Information */}

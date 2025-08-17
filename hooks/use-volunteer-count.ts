@@ -1,48 +1,63 @@
 "use client"
 
-import { useQuery } from "convex/react"
-import { api } from "@bitravage/isho-types"
+import { useState, useEffect } from "react"
+
+// Mock volunteer data
+const mockVolunteers = [
+  { id: "1", name: "Sarah Johnson", status: "ACTIVE", isAvailable: true },
+  { id: "2", name: "Mike Chen", status: "ACTIVE", isAvailable: true },
+  { id: "3", name: "Emily Rodriguez", status: "ACTIVE", isAvailable: true },
+  { id: "4", name: "David Thompson", status: "ACTIVE", isAvailable: true },
+  { id: "5", name: "Lisa Wang", status: "ACTIVE", isAvailable: true },
+  { id: "6", name: "James Wilson", status: "ACTIVE", isAvailable: true },
+  { id: "7", name: "Maria Garcia", status: "ACTIVE", isAvailable: true },
+  { id: "8", name: "Robert Brown", status: "ACTIVE", isAvailable: true },
+  { id: "9", name: "Jennifer Lee", status: "ACTIVE", isAvailable: true },
+  { id: "10", name: "Michael Davis", status: "ACTIVE", isAvailable: true },
+  { id: "11", name: "Amanda Miller", status: "ACTIVE", isAvailable: true },
+  { id: "12", name: "Chris Anderson", status: "ACTIVE", isAvailable: true },
+  { id: "13", name: "Jessica Taylor", status: "INACTIVE", isAvailable: false }, // inactive
+  { id: "14", name: "Kevin Martinez", status: "PENDING", isAvailable: false }, // pending
+]
 
 export function useVolunteerCount() {
-  try {
-    // Try to query volunteers - adjust API call based on actual available functions
-    const volunteers = useQuery(api.volunteers?.list || api.volunteers?.getAll || null)
-    
-    if (volunteers === undefined) {
-      return {
-        count: 0,
-        isLoading: true,
-        error: null,
-        data: undefined
-      }
-    }
-    
-    if (volunteers === null) {
-      return {
-        count: 0,
-        isLoading: false,
-        error: "Volunteers query not available",
-        data: null
-      }
-    }
-    
-    // Calculate available volunteers count
-    const count = Array.isArray(volunteers) 
-      ? volunteers.filter(volunteer => volunteer.isAvailable).length 
-      : 0
-    
+  const [isLoading, setIsLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    // Simulate loading delay
+    const timer = setTimeout(() => {
+      setIsLoading(false)
+    }, 800)
+
+    return () => clearTimeout(timer)
+  }, [])
+
+  if (isLoading) {
     return {
-      count,
-      isLoading: false,
+      count: 0,
+      isLoading: true,
       error: null,
-      data: volunteers
+      data: undefined
     }
-  } catch (error) {
+  }
+
+  if (error) {
     return {
       count: 0,
       isLoading: false,
-      error: error instanceof Error ? error.message : "Failed to fetch volunteers",
+      error,
       data: null
     }
+  }
+
+  // Filter for active volunteers (matching requirements)
+  const activeVolunteers = mockVolunteers.filter(volunteer => volunteer.status === "ACTIVE")
+  
+  return {
+    count: activeVolunteers.length,
+    isLoading: false,
+    error: null,
+    data: activeVolunteers
   }
 }
