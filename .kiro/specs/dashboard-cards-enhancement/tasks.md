@@ -26,7 +26,7 @@
   - Create basic connection setup and test connectivity
   - _Requirements: 4.1_
 
-- [ ] 5. Create data fetching hooks for dashboard counts
+- [x] 5. Create data fetching hooks for dashboard counts
   - Implement useOrganizationCount hook to query active organizations
   - Implement useVolunteerCount hook to query active volunteers
   - Include loading states and error handling in both hooks
